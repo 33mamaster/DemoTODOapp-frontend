@@ -1,0 +1,25 @@
+<div class="todo-container">
+  <h1>Todos</h1>
+
+  <mat-form-field appearance="outline">
+    <mat-label>New todo</mat-label>
+    <input matInput [(ngModel)]="newDescription" (keyup.enter)="add()" placeholder="What needs doing?" />
+  </mat-form-field>
+
+  <button mat-flat-button (click)="add()" [disabled]="!newDescription.trim()">Add</button>
+
+  <mat-list>
+    @for (todo of todos(); track todo.id) {
+      <mat-list-item>
+        <span matListItemTitle>{{ todo.description }}</span>
+        <button mat-icon-button matListItemMeta (click)="delete(todo.id)" aria-label="Delete">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-list-item>
+    } @empty {
+      <mat-list-item>
+        <span matListItemTitle>No todos yet.</span>
+      </mat-list-item>
+    }
+  </mat-list>
+</div>
