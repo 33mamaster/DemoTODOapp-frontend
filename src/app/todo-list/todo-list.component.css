@@ -11,8 +11,8 @@ mat-form-field {
   width: 100%;
 }
 
-button[mat-icon-button] ::ng-deep .mat-mdc-button-persistent-ripple::before {
-  transition: opacity 0.2s ease;
+button[mat-flat-button] {
+  transition: background-color 0.1s ease;
 }
 
 button[mat-icon-button] mat-icon {
@@ -21,4 +21,14 @@ button[mat-icon-button] mat-icon {
 
 button[mat-icon-button]:hover mat-icon {
   color: red;
+}
+
+mat-list-item {
+  border-radius: 50px !important;
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+mat-list-item:has(button[mat-icon-button]:hover) {
+  background-color: rgba(0, 0, 0, 0.04);
 }

@@ -2,3 +2,7 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+app-todo-list button[mat-icon-button] .mat-mdc-button-persistent-ripple::before {
+  opacity: 0 !important;
+}

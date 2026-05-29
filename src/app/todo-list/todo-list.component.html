@@ -2,8 +2,8 @@
   <h1>Todos</h1>
 
   <mat-form-field appearance="outline">
-    <mat-label>New todo</mat-label>
-    <input matInput [(ngModel)]="newDescription" (keyup.enter)="add()" placeholder="What needs doing?" />
+    <mat-label>What needs doing?</mat-label>
+    <input matInput [(ngModel)]="newDescription" (keyup.enter)="add()" />
   </mat-form-field>
 
   <button mat-flat-button (click)="add()" [disabled]="!newDescription.trim()">Add</button>
