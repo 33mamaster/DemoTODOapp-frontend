@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
+import { of } from 'rxjs';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -21,8 +22,8 @@ function createMockService() {
     mutationError: signal<string | null>(null),
     loading: signal(false),
     loadTodos: jest.fn(),
-    addTodo: jest.fn(),
-    deleteTodo: jest.fn(),
+    addTodo: jest.fn().mockReturnValue(of(undefined)),
+    deleteTodo: jest.fn().mockReturnValue(of(undefined)),
   };
 }
 

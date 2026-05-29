@@ -33,11 +33,12 @@ export class TodoListComponent implements OnInit {
   add(): void {
     const desc = this.newDescription.trim();
     if (!desc) return;
-    this.todoService.addTodo(desc);
-    this.newDescription = '';
+    this.todoService.addTodo(desc).subscribe({
+      next: () => { this.newDescription = ''; }
+    });
   }
 
   delete(id: string): void {
-    this.todoService.deleteTodo(id);
+    this.todoService.deleteTodo(id).subscribe();
   }
 }
