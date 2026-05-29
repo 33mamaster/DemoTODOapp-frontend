@@ -10,13 +10,23 @@ import { Todo } from '../todo';
 })
 export class TodoListComponent implements OnInit {
   readonly todos: Signal<Todo[]>;
+  readonly loadError: Signal<string | null>;
+  readonly mutationError: Signal<string | null>;
+  readonly loading: Signal<boolean>;
   newDescription = '';
 
   constructor(private todoService: TodoService) {
     this.todos = todoService.todos;
+    this.loadError = todoService.loadError;
+    this.mutationError = todoService.mutationError;
+    this.loading = todoService.loading;
   }
 
   ngOnInit(): void {
+    this.todoService.loadTodos();
+  }
+
+  reload(): void {
     this.todoService.loadTodos();
   }
 

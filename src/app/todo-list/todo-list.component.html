@@ -1,6 +1,13 @@
 <div class="todo-container">
   <h1>Todos</h1>
 
+  @if (mutationError()) {
+    <div class="error-banner">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ mutationError() }}</span>
+    </div>
+  }
+
   <mat-form-field appearance="outline">
     <mat-label>What needs doing?</mat-label>
     <input matInput [(ngModel)]="newDescription" (keyup.enter)="add()" />
@@ -8,18 +15,32 @@
 
   <button mat-flat-button (click)="add()" [disabled]="!newDescription.trim()">Add</button>
 
-  <mat-list>
-    @for (todo of todos(); track todo.id) {
-      <mat-list-item>
-        <span matListItemTitle>{{ todo.description }}</span>
-        <button mat-icon-button matListItemMeta (click)="delete(todo.id)" aria-label="Delete">
-          <mat-icon>delete</mat-icon>
-        </button>
-      </mat-list-item>
-    } @empty {
-      <mat-list-item>
-        <span matListItemTitle>No todos yet.</span>
-      </mat-list-item>
-    }
-  </mat-list>
+  @if (loading()) {
+    <div class="spinner-container">
+      <mat-spinner diameter="36" />
+    </div>
+  } @else if (loadError()) {
+    <div class="error-banner">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ loadError() }}</span>
+      <button mat-icon-button (click)="reload()" aria-label="Retry" class="retry-button">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+  } @else {
+    <mat-list>
+      @for (todo of todos(); track todo.id) {
+        <mat-list-item>
+          <span matListItemTitle>{{ todo.description }}</span>
+          <button mat-icon-button matListItemMeta (click)="delete(todo.id)" aria-label="Delete">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-list-item>
+      } @empty {
+        <mat-list-item>
+          <span matListItemTitle>No todos yet.</span>
+        </mat-list-item>
+      }
+    </mat-list>
+  }
 </div>
