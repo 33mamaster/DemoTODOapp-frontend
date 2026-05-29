@@ -2,6 +2,25 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
 
+## Prerequisites
+
+- [Node.js 20+](https://nodejs.org/)
+- Angular CLI: `npm install -g @angular/cli`
+
+## Getting Started
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Start the backend API on `http://localhost:5000`.
+
+3. Start the frontend:
+   ```bash
+   ng serve
+   ```
+
 ## Development server
 
 To start a local development server, run:
